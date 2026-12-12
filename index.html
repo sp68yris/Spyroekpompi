@@ -728,4 +728,103 @@ function renderBoard(){
    c.className="cell"+(grid[y][x]?" filled":"");
    c.onclick=()=>placePiece(x,y);
    b.appendChild(c);
+  }
+ }
+}
+
+function placePiece(x,y){
+ if(blockOver || selectedPiece===null)return;
+
+ const p=availablePieces[selectedPiece];
+ if(!p || p.used)return;
+
+ const shape=p.shape;
+
+ for(let sy=0;sy<shape.length;sy++){
+  for(let sx=0;sx<shape[sy].length;sx++){
+   if(!shape[sy][sx])continue;
+   if(y+sy>=SIZE || x+sx>=SIZE || grid[y+sy][x+sx]){
+    document.getElementById("blockMessage").textContent="Δεν χωράει εκεί το κομμάτι!";
+    return;
+   }
+  }
+ }
+
+ for(let sy=0;sy<shape.length;sy++){
+  for(let sx=0;sx<shape[sy].length;sx++){
+   if(shape[sy][sx])grid[y+sy][x+sx]=1;
+  }
+ }
+
+ p.used=true;
+ selectedPiece=null;
+ score+=shape.flat().filter(v=>v===1).length;
+
+ let cleared=0;
+
+ for(let r=SIZE-1;r>=0;r--){
+  if(grid[r].every(v=>v===1)){
+   grid.splice(r,1);
+   grid.unshift(Array(SIZE).fill(0));
+   cleared++;
+   r++;
+  }
+ }
+
+ for(let c=0;c<SIZE;c++){
+  if(grid.every(row=>row[c]===1)){
+   for(let r=0;r<SIZE;r++)grid[r][c]=0;
+   cleared++;
+  }
+ }
+
+ score+=cleared*10;
+ document.getElementById("score").textContent=score;
+ tone(500,.15);
+
+ if(availablePieces.every(p=>p.used)){
+  makePieces();
+ }
+
+ renderBoard();
+ renderPieces();
+
+ if(!hasPossibleMove()){
+  blockOver=true;
+  document.getElementById("blockMessage").textContent="Τέλος παιχνιδιού! Τελικό σκορ: "+score;
+ }else{
+  document.getElementById("blockMessage").textContent="Μπράβο! Συνέχισε!";
+ }
+}
+
+function hasPossibleMove(){
+ for(const p of availablePieces){
+  if(p.used)continue;
+
+  for(let y=0;y<SIZE;y++){
+   for(let x=0;x<SIZE;x++){
+    let valid=true;
+
+    for(let sy=0;sy<p.shape.length;sy++){
+     for(let sx=0;sx<p.shape[sy].length;sx++){
+      if(!p.shape[sy][sx])continue;
+
+      if(y+sy>=SIZE || x+sx>=SIZE || grid[y+sy][x+sx]){
+       valid=false;
+      }
+     }
+    }
+
+    if(valid)return true;
+   }
+  }
+ }
+ return false;
+}
+
+newBlockGame();
+</script>
+</body>
+</html>
+
  
