@@ -7,475 +7,416 @@
 <title>Σπυροεκπομπή</title>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:#090b18;color:white;font-family:Arial,sans-serif}
-header{padding:15px;background:#14182b;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:bold;color:#ff55b8}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;padding:9px 10px;border-radius:10px;background:#242a43;font-size:13px}
-nav a:hover{background:#ff55b8}
-section{padding:35px 18px;max-width:1000px;margin:auto}
-.hero{text-align:center;padding:65px 20px;background:radial-gradient(circle at top,#39316d,#10142a 65%);max-width:none}
-h1{font-size:40px;color:#ff69c5}
-h2{color:#55e5ff}
-p{line-height:1.6;color:#d9dced}
-.card{background:#171d33;border:1px solid #303957;border-radius:18px;padding:20px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-button{border:0;border-radius:12px;padding:12px 17px;background:#ff55b8;color:white;font-weight:bold;cursor:pointer;margin:4px}
-button:hover{filter:brightness(1.15)}
-button:disabled{opacity:.5}
-input,select{width:100%;padding:13px;border:1px solid #424b70;border-radius:10px;background:#0d1225;color:white;margin:8px 0}
-.answer{display:block;width:100%;text-align:left;background:#252d4a}
-.correct{background:#168b65!important}
-.wrong{background:#a82d50!important}
-.small{font-size:13px;color:#aab2d0}
-.score{font-size:18px;color:#55e5ff;font-weight:bold}
-.game-area{text-align:center}
-#reactionTarget{background:#252d4a;padding:30px;border-radius:15px;margin:15px 0;font-size:20px}
-#reactionTarget.ready{background:#168b65}
-.bb-board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:360px;margin:15px auto;background:#080d1d;padding:7px;border-radius:12px}
-.bb-cell{aspect-ratio:1;background:#252d45;border-radius:4px;min-width:0}
-.bb-cell.filled{background:var(--cell-color);box-shadow:inset 0 0 5px #ffffff55}
-.bb-pieces{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
-.bb-piece{background:#202844;border:2px solid #384363;border-radius:12px;padding:9px;min-width:75px;min-height:75px;display:flex;align-items:center;justify-content:center}
-.bb-piece.selected{border-color:#55e5ff;box-shadow:0 0 12px #55e5ff66}
-.bb-preview{display:grid;gap:3px}
-.bb-mini{width:16px;height:16px;border-radius:3px;background:var(--piece-color)}
-.vip-content{display:none}
-video{width:100%;max-width:650px;border-radius:12px;background:#000;margin-top:12px}
-footer{text-align:center;padding:25px;background:#14182b;color:#aab2d0}
-@media(max-width:600px){h1{font-size:31px}header{justify-content:center}nav{justify-content:center}.bb-board{max-width:310px}.bb-mini{width:14px;height:14px}}
+header{background:#151a30;padding:22px;text-align:center}
+header h1{margin:0;color:#ffca28;font-size:30px}
+header p{color:#cbd0e5}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;background:#202642;padding:12px;position:sticky;top:0;z-index:5}
+button,select,input{font:inherit}
+nav button,.btn{border:0;border-radius:10px;padding:11px 14px;background:#39466d;color:white;cursor:pointer}
+nav button:hover,.btn:hover{background:#586ba5}
+main{max-width:900px;margin:auto;padding:16px}
+section{display:none;background:#151a30;border:1px solid #303957;border-radius:16px;padding:20px;margin:16px 0}
+section.active{display:block}
+h2{color:#ffca28}
+.card{background:#202744;padding:16px;border-radius:12px;margin:12px 0}
+.btn{margin:5px}
+input,select{background:#0d1327;color:white;border:1px solid #65739b;border-radius:9px;padding:12px;max-width:100%}
+.answer{display:block;width:100%;text-align:left;margin:8px 0;background:#303c60}
+#quizResult,#reactionResult,#vipMessage{font-weight:bold;margin-top:12px}
+#reactionBox{height:190px;border-radius:14px;background:#303c60;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:bold;cursor:pointer;user-select:none;padding:15px}
+#bbBoard{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:390px;margin:15px auto}
+.cell{aspect-ratio:1;background:#303957;border-radius:5px;min-width:0}
+.cell.filled{background:#ffca28}
+#pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.piece{background:#303c60;padding:10px;border:2px solid transparent;border-radius:10px;cursor:pointer}
+.piece.selected{border-color:#ffca28}
+.piece span{display:inline-block;width:15px;height:15px;background:#ffca28;margin:2px;border-radius:3px}
+#vipContent{display:none}
+footer{text-align:center;color:#929bb9;padding:25px}
+.small{color:#b9c2dd;font-size:14px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">🎤 Σπυροεκπομπή</div>
-<nav>
-<a href="#home">Αρχική</a>
-<a href="#about">Εκπομπή</a>
-<a href="#sections">Ενότητες</a>
-<a href="#quiz">❓ Quiz</a>
-<a href="#reaction">🎯 Mini Game</a>
-<a href="#blockblast">🧱 Block Blast</a>
-<a href="#music">🎧 Music Studio</a>
-<a href="#vip">🔐 VIP</a>
-<a href="#contact">Επικοινωνία</a>
-</nav>
+<h1>ΣΠΥΡΟΕΚΠΟΜΠΗ</h1>
+<p>Καλώς ήρθες στον κόσμο της Σπυροεκπομπής!</p>
 </header>
 
-<section class="hero" id="home">
-<h1>Καλώς ήρθες στη Σπυροεκπομπή!</h1>
-<p>Η εκπομπή που έχει ψυχαγωγία, παιχνίδια, γέλιο και εκπλήξεις!</p>
-<a href="#sections"><button>Ανακάλυψε την εκπομπή</button></a>
-</section>
+<nav>
+<button onclick="showPage('home')">Αρχική</button>
+<button onclick="showPage('show')">Εκπομπή</button>
+<button onclick="showPage('quiz')">Quiz</button>
+<button onclick="showPage('mini')">Mini Game</button>
+<button onclick="showPage('block')">Block Blast</button>
+<button onclick="showPage('music')">Music Studio</button>
+<button onclick="showPage('vip')">VIP</button>
+<button onclick="showPage('contact')">Επικοινωνία</button>
+</nav>
 
-<section id="about">
-<h2>🎬 Η Σπυροεκπομπή</h2>
+<main>
+
+<section id="home" class="active">
+<h2>Καλώς ήρθες!</h2>
 <div class="card">
-<p>Καλώς ήρθες στην ιστοσελίδα της Σπυροεκπομπής! Εδώ μπορείς να παίξεις, να διασκεδάσεις και να ανακαλύψεις αποκλειστικό περιεχόμενο!</p>
+<h3>Η επίσημη σελίδα της Σπυροεκπομπής!</h3>
+<p>Παιχνίδια, μουσική, quiz και αποκλειστικό περιεχόμενο σε περιμένουν!</p>
 </div>
+<button class="btn" onclick="showPage('quiz')">Παίξε το Quiz</button>
+<button class="btn" onclick="showPage('block')">Παίξε Block Blast</button>
 </section>
 
-<section id="sections">
-<h2>⭐ Οι ενότητές μας</h2>
-<div class="grid">
-<div class="card"><h3>🎤 Εκπομπή</h3><p>Τα νέα και οι στιγμές της Σπυροεκπομπής.</p></div>
-<div class="card"><h3>😂 Ψυχαγωγία</h3><p>Γέλιο, διασκέδαση και εκπλήξεις.</p></div>
-<div class="card"><h3>🎮 Παιχνίδια</h3><p>Παίξε τα παιχνίδια της ιστοσελίδας!</p></div>
-<div class="card"><h3>🎧 Music Studio</h3><p>Διάλεξε τη δική σου μουσική υπόκρουση.</p></div>
+<section id="show">
+<h2>Η εκπομπή</h2>
+<div class="card">
+<h3>Σπυροεκπομπή</h3>
+<p>Μια εκπομπή γεμάτη διασκέδαση, παιχνίδια και εκπλήξεις!</p>
+<p>Παρουσιαστής: Σπύρος</p>
+<p>Η Σπυροεκπομπή υπάρχει από το 2022!</p>
 </div>
 </section>
 
 <section id="quiz">
-<h2>❓ Quiz Σπυροεκπομπής</h2>
+<h2>Quiz Σπυροεκπομπής</h2>
 <div class="card">
-<p id="question"></p>
+<p id="question">Πόσα χρόνια υπάρχει η Σπυροεκπομπή;</p>
 <div id="answers"></div>
-<p id="quizResult">Διάλεξε μία απάντηση!</p>
-<p class="score">Βαθμολογία: <span id="quizScore">0</span></p>
-<button onclick="nextQuestion()">Επόμενη ερώτηση ➜</button>
+<p id="quizResult"></p>
+<p>Βαθμολογία: <span id="quizScore">0</span></p>
+<button class="btn" onclick="nextQuestion()">Επόμενη ερώτηση</button>
+<button class="btn" onclick="restartQuiz()">Ξανά από την αρχή</button>
 </div>
 </section>
 
-<section class="game-area" id="reaction">
-<h2>🎯 Mini Game – Αντανακλαστικά</h2>
-<div class="card">
-<p>Περίμενε να γίνει πράσινο και πάτησε όσο πιο γρήγορα μπορείς!</p>
-<div id="reactionTarget">Πάτησε Έναρξη!</div>
-<button id="reactionStart" onclick="startReaction()">Έναρξη</button>
-<button id="reactionHit" onclick="hitReaction()" disabled>ΠΑΤΑ ΕΔΩ!</button>
+<section id="mini">
+<h2>Mini Game: Δοκίμασε τα αντανακλαστικά σου!</h2>
+<p>Πάτησε Έναρξη και μετά πάτησε το πλαίσιο μόλις γίνει πράσινο!</p>
+<button class="btn" onclick="startReaction()">Έναρξη</button>
+<div id="reactionBox" onclick="reactionClick()">Πάτησε Έναρξη!</div>
 <p id="reactionResult"></p>
-</div>
 </section>
 
-<section id="blockblast">
-<h2>🧱 Block Blast</h2>
-<div class="card game-area">
-<p>Διάλεξε ένα σχήμα και τοποθέτησέ το στο ταμπλό. Γέμισε γραμμές και στήλες για πόντους!</p>
-<div class="score">Πόντοι: <span id="bbScore">0</span></div>
-<p class="small">Καλύτερο σκορ: <span id="bbBest">0</span></p>
-<div class="bb-board" id="bbBoard"></div>
-<div class="bb-pieces" id="bbPieces"></div>
-<p id="bbMessage">Διάλεξε ένα σχήμα!</p>
-<button onclick="bbRestart()">🔄 Νέο παιχνίδι</button>
-</div>
+<section id="block">
+<h2>Block Blast</h2>
+<p>Διάλεξε ένα κομμάτι και πάτησε σε ένα κελί του πίνακα για να το τοποθετήσεις. Γέμισε ολόκληρες γραμμές ή στήλες για να τις καθαρίσεις!</p>
+<p>Βαθμολογία: <strong id="bbScore">0</strong></p>
+<div id="pieces"></div>
+<div id="bbBoard"></div>
+<p id="bbMessage">Διάλεξε ένα κομμάτι για να ξεκινήσεις.</p>
+<button class="btn" onclick="newBlockGame()">Νέο παιχνίδι</button>
 </section>
 
 <section id="music">
-<h2>🎧 Music Studio</h2>
+<h2>Music Studio</h2>
+<p>Διάλεξε μουσική και πάτησε Play. Δεν χρειάζεται να ανεβάσεις αρχεία ήχου!</p>
 <div class="card">
-<p>Διάλεξε τη μουσική υπόκρουση της Σπυροεκπομπής!</p>
-<select id="musicSelect" onchange="changeMusic()">
-<option value="party">🎉 Party</option>
-<option value="gaming">🎮 Gaming</option>
-<option value="piano">🎹 Piano</option>
-<option value="relax">🌙 Relax</option>
-<option value="action">⚡ Action</option>
-<option value="funny">😂 Funny</option>
-<option value="cinematic">🎬 Cinematic</option>
-<option value="intro">🎤 Show Intro</option>
-<option value="off">🔇 Χωρίς μουσική</option>
+<label for="musicStyle">Επίλεξε μουσική:</label><br><br>
+<select id="musicStyle">
+<option value="party">Party</option>
+<option value="gaming">Gaming</option>
+<option value="piano">Piano</option>
+<option value="relax">Relax</option>
+<option value="action">Action</option>
+<option value="funny">Funny</option>
+<option value="cinematic">Cinematic</option>
+<option value="intro">Intro Σπυροεκπομπής</option>
 </select>
-<button onclick="playMusic()">▶️ Play</button>
-<button onclick="pauseMusic()">⏸ Pause</button>
-<button onclick="stopMusic()">⏹ Stop</button>
-<p id="musicMessage">Επίλεξε μουσική!</p>
-<p class="small">Οι μελωδίες δημιουργούνται αυτόματα από την ιστοσελίδα. Δεν χρειάζονται αρχεία ήχου.</p>
+<br><br>
+<button class="btn" onclick="playMusic()">▶ Play</button>
+<button class="btn" onclick="pauseMusic()">⏸ Pause</button>
+<button class="btn" onclick="stopMusic()">⏹ Stop</button>
+<p id="musicStatus">Η μουσική είναι σταματημένη.</p>
 </div>
 </section>
 
 <section id="vip">
-<h2>🔐 VIP – Αποκλειστικό περιεχόμενο</h2>
-<div class="card">
-<p>Γράψε τον μυστικό κωδικό για να ξεκλειδώσεις το VIP περιεχόμενο!</p>
-<input id="vipCode" type="password" placeholder="Μυστικός κωδικός">
-<button onclick="unlockVIP()">🔓 Ξεκλείδωμα</button>
+<h2>VIP Περιοχή</h2>
+<p>Βάλε τον μυστικό κωδικό για να ξεκλειδώσεις τα αποκλειστικά!</p>
+<input id="vipCode" type="password" placeholder="Κωδικός VIP">
+<button class="btn" onclick="unlockVIP()">Ξεκλείδωμα</button>
 <p id="vipMessage"></p>
-<div class="vip-content" id="vipContent">
-<h2>🎉 Καλώς ήρθες στο VIP!</h2>
-<div class="card">
-<h3>🎬 Αποκλειστικό βίντεο 1</h3>
-<video controls>
-<source src="video1.mp4" type="video/mp4">
-Το βίντεο δεν βρέθηκε.
-</video>
-</div>
-<div class="card">
-<h3>🎬 Αποκλειστικό βίντεο 2</h3>
-<video controls>
-<source src="video2.mp4" type="video/mp4">
-Το βίντεο δεν βρέθηκε.
-</video>
-</div>
-<div class="card">
-<h3>⭐ VIP νέα</h3>
-<p>Εδώ θα μπορείς να γράφεις αποκλειστικά νέα και εκπλήξεις!</p>
-</div>
-</div>
+<div id="vipContent" class="card">
+<h3>Καλώς ήρθες στα VIP!</h3>
+<h4>Αποκλειστικά βίντεο</h4>
+<video controls width="100%" src="video1.mp4"></video>
+<video controls width="100%" src="video2.mp4"></video>
+<p class="small">Για να εμφανιστούν τα βίντεο, ανέβασε τα αρχεία video1.mp4 και video2.mp4 στον ίδιο φάκελο με το index.html.</p>
+<h4>VIP νέα</h4>
+<p>Καλωσήρθες στην αποκλειστική περιοχή της Σπυροεκπομπής!</p>
 </div>
 </section>
 
 <section id="contact">
-<h2>📩 Επικοινωνία</h2>
-<div class="card">
-<p>Ευχαριστούμε που επισκέφθηκες τη Σπυροεκπομπή!</p>
-</div>
+<h2>Επικοινωνία</h2>
+<p>Καλώς ήρθες στη σελίδα επικοινωνίας της Σπυροεκπομπής!</p>
+<p>Περισσότερες πληροφορίες σύντομα.</p>
 </section>
 
-<footer>© 2026 Σπυροεκπομπή – Όλα τα δικαιώματα διατηρούνται.</footer>
+</main>
 
-<button onclick="toggleSound()" id="soundBtn" style="position:fixed;bottom:15px;right:12px;z-index:20">🔊 Ήχος ON</button>
+<footer>© Σπυροεκπομπή</footer>
 
 <script>
-// ΗΧΗΤΙΚΑ ΕΦΕ
-let soundOn=true;
-let audioCtx=null;
-let musicTimer=null;
-let musicStep=0;
+function showPage(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+if(id==="block")drawBoard();
+}
 
-function audioReady(){
- if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
- if(audioCtx.state==="suspended")audioCtx.resume();
+// ΗΧΟΙ
+let audioContext=null;
+function getAudio(){
+if(!audioContext){
+audioContext=new (window.AudioContext||window.webkitAudioContext)();
 }
-function tone(freq,duration=.16,type="sine",volume=.06){
- if(!soundOn)return;
- audioReady();
- const osc=audioCtx.createOscillator();
- const gain=audioCtx.createGain();
- osc.type=type;
- osc.frequency.value=freq;
- gain.gain.setValueAtTime(volume,audioCtx.currentTime);
- gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
- osc.connect(gain);gain.connect(audioCtx.destination);
- osc.start();osc.stop(audioCtx.currentTime+duration);
+if(audioContext.state==="suspended") audioContext.resume();
+return audioContext;
 }
-function correctSound(){tone(660);setTimeout(()=>tone(880,.2),130)}
-function wrongSound(){tone(180,.25,"triangle")}
-function toggleSound(){
- soundOn=!soundOn;
- document.getElementById("soundBtn").textContent=soundOn?"🔊 Ήχος ON":"🔇 Ήχος OFF";
- if(!soundOn)pauseMusic();
+function beep(freq=600,duration=0.18,type="sine"){
+const ctx=getAudio();
+const osc=ctx.createOscillator();
+const gain=ctx.createGain();
+osc.type=type;
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.15,ctx.currentTime+0.02);
+gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+duration);
+osc.connect(gain);gain.connect(ctx.destination);
+osc.start();osc.stop(ctx.currentTime+duration+0.03);
 }
+function correctSound(){beep(750,.15);setTimeout(()=>beep(1000,.2),130)}
+function wrongSound(){beep(180,.3,"sawtooth")}
 
 // QUIZ
 const questions=[
 {q:"Πόσα χρόνια υπάρχει η Σπυροεκπομπή;",a:["Από το 2020","Από το 2022","Από το 2025"],correct:1},
-{q:"Πού γυρίστηκε το πρώτο επεισόδιο;",a:["Στο σχολείο","Στο μεγάλο μπαλκόνι της γιαγιάς","Στο στούντιο"],correct:1},
-{q:"Ποιος παρουσιάζει τη Σπυροεκπομπή;",a:["Ο Σπύρος","Ο Γιώργος","Ο Νίκος"],correct:0}
+{q:"Πού γυρίστηκε το πρώτο επεισόδιο;",a:["Στο μεγάλο μπαλκόνι της γιαγιάς","Σε τηλεοπτικό στούντιο","Στο σχολείο"],correct:0},
+{q:"Ποιος παρουσιάζει τη Σπυροεκπομπή;",a:["Ο Γιώργος","Ο Νίκος","Ο Σπύρος"],correct:2}
 ];
-let qIndex=0,quizPoints=0,answered=false;
-function showQuestion(){
- const q=questions[qIndex];
- document.getElementById("question").textContent=q.q;
- const box=document.getElementById("answers");
- box.innerHTML="";
- q.a.forEach((a,i)=>{
-  const b=document.createElement("button");
-  b.className="answer";b.textContent=a;
-  b.onclick=()=>checkAnswer(b,i===q.correct);
-  box.appendChild(b);
- });
- document.getElementById("quizResult").textContent="Διάλεξε μία απάντηση!";
- answered=false;
+let qIndex=0,score=0,answered=false;
+function renderQuestion(){
+answered=false;
+const q=questions[qIndex];
+document.getElementById("question").textContent=q.q;
+document.getElementById("quizResult").textContent="";
+const box=document.getElementById("answers");
+box.innerHTML="";
+q.a.forEach((answer,i)=>{
+const b=document.createElement("button");
+b.className="btn answer";
+b.textContent=answer;
+b.onclick=()=>answerQuestion(i);
+box.appendChild(b);
+});
+document.getElementById("quizScore").textContent=score;
 }
-function checkAnswer(button,ok){
- if(answered)return;
- answered=true;
- document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
- if(ok){
-  button.classList.add("correct");
-  document.getElementById("quizResult").textContent="🎉 Μπράβο! Σωστή απάντηση!";
-  quizPoints++;correctSound();
- }else{
-  button.classList.add("wrong");
-  document.getElementById("quizResult").textContent="❌ Λάθος απάντηση!";
-  wrongSound();
- }
- document.getElementById("quizScore").textContent=quizPoints;
+function answerQuestion(i){
+if(answered)return;
+answered=true;
+if(i===questions[qIndex].correct){
+score++;correctSound();
+document.getElementById("quizResult").textContent="Σωστό! Μπράβο!";
+}else{
+wrongSound();
+document.getElementById("quizResult").textContent="Λάθος! Δοκίμασε την επόμενη.";
+}
+document.getElementById("quizScore").textContent=score;
 }
 function nextQuestion(){
- qIndex=(qIndex+1)%questions.length;
- if(qIndex===0){
-  quizPoints=0;
-  document.getElementById("quizScore").textContent=0;
- }
- showQuestion();
+qIndex=(qIndex+1)%questions.length;
+renderQuestion();
 }
+function restartQuiz(){qIndex=0;score=0;renderQuestion()}
+renderQuestion();
 
 // MINI GAME
-let reactionTimeout=null,reactionStartTime=0,reactionState="idle";
+let reactionTimer=null,reactionStart=0,reactionReady=false,reactionWaiting=false;
 function startReaction(){
- clearTimeout(reactionTimeout);
- reactionState="waiting";
- const target=document.getElementById("reactionTarget");
- target.classList.remove("ready");
- target.textContent="Περίμενε το πράσινο...";
- document.getElementById("reactionStart").disabled=true;
- document.getElementById("reactionHit").disabled=true;
- document.getElementById("reactionResult").textContent="";
- reactionTimeout=setTimeout(()=>{
-  reactionState="ready";
-  reactionStartTime=performance.now();
-  target.classList.add("ready");
-  target.textContent="ΤΩΡΑ! ΠΑΤΑ!";
-  document.getElementById("reactionHit").disabled=false;
-  tone(750,.2);
- },1500+Math.random()*3500);
+clearTimeout(reactionTimer);
+reactionReady=false;reactionWaiting=true;
+const box=document.getElementById("reactionBox");
+box.style.background="#303c60";
+box.textContent="Περίμενε να γίνει πράσινο...";
+document.getElementById("reactionResult").textContent="";
+const delay=1500+Math.random()*3000;
+reactionTimer=setTimeout(()=>{
+reactionWaiting=false;reactionReady=true;reactionStart=Date.now();
+box.style.background="#168b53";
+box.textContent="ΠΑΤΑ ΤΩΡΑ!";
+},delay);
 }
-function hitReaction(){
- const target=document.getElementById("reactionTarget");
- if(reactionState==="waiting"){
-  clearTimeout(reactionTimeout);
-  target.textContent="Πολύ νωρίς! Δοκίμασε ξανά.";
-  document.getElementById("reactionResult").textContent="Πάτησες πριν γίνει πράσινο!";
-  wrongSound();
- }else if(reactionState==="ready"){
-  const ms=Math.round(performance.now()-reactionStartTime);
-  target.textContent="Μπράβο!";
-  document.getElementById("reactionResult").textContent="Ο χρόνος σου: "+ms+" ms";
-  correctSound();
- }else return;
- reactionState="idle";
- document.getElementById("reactionStart").disabled=false;
- document.getElementById("reactionHit").disabled=true;
+function reactionClick(){
+const box=document.getElementById("reactionBox");
+if(reactionWaiting){
+clearTimeout(reactionTimer);reactionWaiting=false;
+box.textContent="Πάτησες πολύ νωρίς! Ξαναδοκίμασε.";
+document.getElementById("reactionResult").textContent="Προσπάθησε ξανά!";
+wrongSound();return;
+}
+if(!reactionReady)return;
+const time=Date.now()-reactionStart;
+reactionReady=false;
+box.style.background="#303c60";
+box.textContent="Ολοκληρώθηκε!";
+document.getElementById("reactionResult").textContent="Ο χρόνος σου: "+time+" ms";
+correctSound();
 }
 
 // BLOCK BLAST
 const BB=8;
-const bbShapes=[
-[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],
-[[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]],
-[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]],
-[[0,0],[1,0],[2,0]],[[0,0],[1,0],[2,0],[3,0]],
-[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[1,1],[2,1]]
+let board=[],bbScore=0,selectedPiece=-1;
+const shapes=[
+[[0,0]],[[0,0],[0,1]],[[0,0],[1,0]],
+[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],
+[[0,0],[0,1],[1,0],[1,1]],
+[[0,0],[1,0],[1,1]],[[0,1],[1,0],[1,1]],
+[[0,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[2,1]],
+[[0,0],[0,1],[0,2],[1,1]]
 ];
-const bbColors=["#ff55b8","#55e5ff","#ffc857","#8b72ff","#63d69a","#ff8755"];
-let bbBoard=[],bbPieces=[],bbSelected=-1,bbScore=0,bbBest=Number(localStorage.getItem("spyroBBBest")||0),bbOver=false;
-document.getElementById("bbBest").textContent=bbBest;
-
-function bbNewPiece(){
- return {shape:bbShapes[Math.floor(Math.random()*bbShapes.length)],color:bbColors[Math.floor(Math.random()*bbColors.length)]};
+let pieces=[];
+function newBlockGame(){
+board=Array.from({length:BB},()=>Array(BB).fill(0));
+bbScore=0;selectedPiece=-1;
+makePieces();drawBoard();drawPieces();
+document.getElementById("bbMessage").textContent="Νέο παιχνίδι! Διάλεξε ένα κομμάτι.";
 }
-function bbRestart(){
- bbBoard=Array.from({length:BB},()=>Array(BB).fill(null));
- bbPieces=[bbNewPiece(),bbNewPiece(),bbNewPiece()];
- bbSelected=-1;bbScore=0;bbOver=false;
- document.getElementById("bbScore").textContent=0;
- document.getElementById("bbMessage").textContent="Διάλεξε ένα σχήμα!";
- bbRender();
+function makePieces(){
+pieces=Array.from({length:3},()=>shapes[Math.floor(Math.random()*shapes.length)]);
 }
-function bbRender(){
- const el=document.getElementById("bbBoard");el.innerHTML="";
- for(let r=0;r<BB;r++)for(let c=0;c<BB;c++){
-  const cell=document.createElement("div");
-  cell.className="bb-cell";
-  if(bbBoard[r][c]){
-   cell.classList.add("filled");
-   cell.style.setProperty("--cell-color",bbBoard[r][c]);
-  }
-  cell.onclick=()=>bbPlace(r,c);el.appendChild(cell);
- }
- const piecesEl=document.getElementById("bbPieces");piecesEl.innerHTML="";
- bbPieces.forEach((piece,i)=>{
-  const holder=document.createElement("button");
-  holder.className="bb-piece"+(bbSelected===i?" selected":"");
-  holder.disabled=!piece||bbOver;
-  if(piece){
-   const rows=Math.max(...piece.shape.map(p=>p[0]))+1;
-   const cols=Math.max(...piece.shape.map(p=>p[1]))+1;
-   const preview=document.createElement("div");
-   preview.className="bb-preview";
-   preview.style.gridTemplateColumns=`repeat(${cols},16px)`;
-   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-    const mini=document.createElement("div");
-    mini.className="bb-mini";
-    if(piece.shape.some(p=>p[0]===r&&p[1]===c))mini.style.setProperty("--piece-color",piece.color);
-    else mini.style.visibility="hidden";
-    preview.appendChild(mini);
-   }
-   holder.appendChild(preview);
-  }else holder.textContent="✓";
-  holder.onclick=()=>{
-   if(!piece||bbOver)return;
-   bbSelected=i;
-   document.getElementById("bbMessage").textContent="Τώρα πάτησε ένα κελί στο ταμπλό.";
-   bbRender();
-  };
-  piecesEl.appendChild(holder);
- });
+function drawBoard(){
+const el=document.getElementById("bbBoard");
+if(!el)return;
+el.innerHTML="";
+for(let r=0;r<BB;r++){
+for(let c=0;c<BB;c++){
+const cell=document.createElement("div");
+cell.className="cell"+(board[r][c]?" filled":"");
+cell.onclick=()=>placePiece(r,c);
+el.appendChild(cell);
 }
-function bbCanPlace(shape,row,col){
- return shape.every(([r,c])=>row+r<BB&&col+c<BB&&!bbBoard[row+r][col+c]);
 }
-function bbAnyMove(){
- return bbPieces.some(piece=>{
-  if(!piece)return false;
-  for(let r=0;r<BB;r++)for(let c=0;c<BB;c++)if(bbCanPlace(piece.shape,r,c))return true;
-  return false;
- });
+document.getElementById("bbScore").textContent=bbScore;
 }
-function bbPlace(row,col){
- if(bbOver||bbSelected<0||!bbPieces[bbSelected])return;
- const piece=bbPieces[bbSelected];
- if(!bbCanPlace(piece.shape,row,col)){
-  document.getElementById("bbMessage").textContent="Δεν χωράει εκεί! Δοκίμασε αλλού.";
-  wrongSound();return;
- }
- piece.shape.forEach(([r,c])=>bbBoard[row+r][col+c]=piece.color);
- bbScore+=piece.shape.length;bbPieces[bbSelected]=null;bbSelected=-1;
- let rows=[],cols=[];
- for(let r=0;r<BB;r++)if(bbBoard[r].every(x=>x!==null))rows.push(r);
- for(let c=0;c<BB;c++)if(bbBoard.every(row=>row[c]!==null))cols.push(c);
- rows.forEach(r=>bbBoard[r]=Array(BB).fill(null));
- cols.forEach(c=>{for(let r=0;r<BB;r++)bbBoard[r][c]=null});
- const cleared=rows.length+cols.length;
- if(cleared){bbScore+=cleared*10;correctSound();}
- else tone(440,.1);
- document.getElementById("bbMessage").textContent=cleared?"🎉 Καθάρισες "+cleared+" γραμμές/στήλες!":"Ωραία κίνηση!";
- if(bbScore>bbBest){
-  bbBest=bbScore;
-  localStorage.setItem("spyroBBBest",bbBest);
- }
- document.getElementById("bbScore").textContent=bbScore;
- document.getElementById("bbBest").textContent=bbBest;
- if(bbPieces.every(p=>p===null))bbPieces=[bbNewPiece(),bbNewPiece(),bbNewPiece()];
- if(!bbAnyMove()){
-  bbOver=true;
-  document.getElementById("bbMessage").textContent="Τέλος παιχνιδιού! Σκορ: "+bbScore+". Πάτησε Νέο παιχνίδι!";
- }
- bbRender();
+function drawPieces(){
+const el=document.getElementById("pieces");
+el.innerHTML="";
+pieces.forEach((shape,i)=>{
+const b=document.createElement("button");
+b.className="piece"+(selectedPiece===i?" selected":"");
+b.onclick=()=>{selectedPiece=i;drawPieces();document.getElementById("bbMessage").textContent="Τώρα πάτησε στο σημείο του πίνακα όπου θέλεις να μπει το κομμάτι.";};
+const maxR=Math.max(...shape.map(p=>p[0]));
+const maxC=Math.max(...shape.map(p=>p[1]));
+for(let r=0;r<=maxR;r++){
+const line=document.createElement("div");
+for(let c=0;c<=maxC;c++){
+const span=document.createElement("span");
+if(shape.some(p=>p[0]===r&&p[1]===c))line.appendChild(span);
+else{const blank=document.createElement("span");blank.style.visibility="hidden";line.appendChild(blank)}
+}
+b.appendChild(line);
+}
+el.appendChild(b);
+});
+}
+function placePiece(row,col){
+if(selectedPiece<0){document.getElementById("bbMessage").textContent="Πρώτα διάλεξε ένα κομμάτι!";return}
+const shape=pieces[selectedPiece];
+const valid=shape.every(([r,c])=>row+r<BB&&col+c<BB&&!board[row+r][col+c]);
+if(!valid){
+document.getElementById("bbMessage").textContent="Δεν χωράει εκεί! Διάλεξε άλλο σημείο.";
+wrongSound();return;
+}
+shape.forEach(([r,c])=>board[row+r][col+c]=1);
+bbScore+=shape.length;
+let cleared=0;
+for(let r=0;r<BB;r++){
+if(board[r].every(v=>v===1)){board[r].fill(0);cleared++}
+}
+for(let c=0;c<BB;c++){
+if(board.every(row=>row[c]===1)){for(let r=0;r<BB;r++)board[r][c]=0;cleared++}
+}
+if(cleared){bbScore+=cleared*10;correctSound()}
+pieces[selectedPiece]=null;
+selectedPiece=-1;
+if(pieces.every(p=>p===null)){
+makePieces();
+}
+drawBoard();drawPieces();
+document.getElementById("bbMessage").textContent=cleared?"Τέλεια! Καθάρισες "+cleared+" γραμμές ή στήλες!":"Ωραία κίνηση!";
+if(!hasMove()){
+document.getElementById("bbMessage").textContent+=" Τέλος παιχνιδιού! Πάτησε Νέο παιχνίδι.";
+}
+}
+function hasMove(){
+return pieces.some(shape=>shape&&board.some((row,r)=>row.some((v,c)=>shape.every(([dr,dc])=>r+dr<BB&&c+dc<BB&&!board[r+dr][c+dc]))));
 }
 
-// MUSIC STUDIO - ΠΡΩΤΟΤΥΠΕΣ ΜΕΛΩΔΙΕΣ
-let musicCtx=null,musicTimer=null,musicPlaying=false,musicNote=0,currentStyle="party";
-const musicStyles={
- party:[392,494,587,659,587,494],
- gaming:[220,330,440,330,523,440],
- piano:[262,330,392,523,392,330],
- relax:[262,330,392,330,294,349],
- action:[110,220,330,440,330,220],
- funny:[523,659,784,659,440,523],
- cinematic:[196,262,330,392,523,392],
- intro:[392,523,659,784,659,523]
+// MUSIC STUDIO
+let musicTimer=null,musicPlaying=false,musicStep=0;
+const melodies={
+party:[523,659,784,659,587,698,880,698],
+gaming:[330,392,494,392,349,440,523,440],
+piano:[262,330,392,523,392,330,294,349],
+relax:[262,330,392,330,294,349,440,349],
+action:[196,262,330,392,330,262,392,523],
+funny:[440,523,440,659,523,392,523,784],
+cinematic:[196,262,330,392,523,392,330,262],
+intro:[262,392,523,659,784,659,523,784]
 };
-function changeMusic(){
- currentStyle=document.getElementById("musicSelect").value;
- stopMusic();
- document.getElementById("musicMessage").textContent=currentStyle==="off"?"🔇 Χωρίς μουσική":"Επιλέχθηκε: "+currentStyle;
+function musicNote(){
+if(!musicPlaying)return;
+const style=document.getElementById("musicStyle").value;
+const notes=melodies[style]||melodies.party;
+const freq=notes[musicStep%notes.length];
+const ctx=getAudio();
+const osc=ctx.createOscillator(),gain=ctx.createGain();
+osc.type=style==="piano"?"triangle":"sine";
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.11,ctx.currentTime+.03);
+gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+.35);
+osc.connect(gain);gain.connect(ctx.destination);
+osc.start();osc.stop(ctx.currentTime+.38);
+musicStep++;
 }
 function playMusic(){
- if(currentStyle==="off")return;
- if(!musicCtx)musicCtx=new(window.AudioContext||window.webkitAudioContext)();
- if(musicCtx.state==="suspended")musicCtx.resume();
- if(musicPlaying)return;
- musicPlaying=true;musicNote=0;
- document.getElementById("musicMessage").textContent="🎵 Η μουσική παίζει!";
- musicTimer=setInterval(()=>{
-  if(!musicPlaying)return;
-  const notes=musicStyles[currentStyle]||musicStyles.party;
-  const osc=musicCtx.createOscillator(),gain=musicCtx.createGain();
-  osc.type=currentStyle==="piano"?"triangle":"sine";
-  osc.frequency.value=notes[musicNote%notes.length];
-  gain.gain.setValueAtTime(.0001,musicCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.045,musicCtx.currentTime+.03);
-  gain.gain.exponentialRampToValueAtTime(.0001,musicCtx.currentTime+.28);
-  osc.connect(gain);gain.connect(musicCtx.destination);
-  osc.start();osc.stop(musicCtx.currentTime+.3);
-  musicNote++;
- },300);
+getAudio();
+if(musicPlaying)return;
+musicPlaying=true;
+document.getElementById("musicStatus").textContent="Η μουσική παίζει!";
+musicNote();
+musicTimer=setInterval(musicNote,400);
 }
 function pauseMusic(){
- musicPlaying=false;
- clearInterval(musicTimer);musicTimer=null;
- document.getElementById("musicMessage").textContent="⏸ Παύση μουσικής";
+musicPlaying=false;
+clearInterval(musicTimer);
+document.getElementById("musicStatus").textContent="Η μουσική είναι σε παύση.";
 }
 function stopMusic(){
- pauseMusic();musicNote=0;
- document.getElementById("musicMessage").textContent="⏹ Η μουσική σταμάτησε";
+pauseMusic();musicStep=0;
+document.getElementById("musicStatus").textContent="Η μουσική σταμάτησε.";
 }
+document.getElementById("musicStyle").addEventListener("change",()=>{
+if(musicPlaying){stopMusic();playMusic()}
+});
 
 // VIP
 function unlockVIP(){
- const code=document.getElementById("vipCode").value.trim();
- const msg=document.getElementById("vipMessage");
- if(code==="stonaera22"){
-  document.getElementById("vipContent").style.display="block";
-  msg.textContent="✅ Σωστός κωδικός! Το VIP ξεκλειδώθηκε!";
-  msg.style.color="#63d69a";correctSound();
- }else{
-  msg.textContent="❌ Λάθος κωδικός. Προσπάθησε ξανά!";
-  msg.style.color="#ff6b8a";wrongSound();
- }
+const code=document.getElementById("vipCode").value;
+if(code==="stonaera22"){
+document.getElementById("vipContent").style.display="block";
+document.getElementById("vipMessage").textContent="Ξεκλειδώθηκε! Καλώς ήρθες!";
+correctSound();
+}else{
+document.getElementById("vipMessage").textContent="Λάθος κωδικός. Προσπάθησε ξανά.";
+wrongSound();
 }
-document.getElementById("vipCode").addEventListener("keydown",e=>{
- if(e.key==="Enter")unlockVIP();
-});
+}
 
-// ΕΚΚΙΝΗΣΗ
-showQuestion();
-bbRestart();
+// ΑΡΧΙΚΗ ΚΑΤΑΣΤΑΣΗ
+newBlockGame();
 </script>
 </body>
-  </html>
-
+ </html>
+ 
