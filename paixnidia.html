@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σπυροεκπομπή - Κουίζ</title>
+<style>
+body {
+  background: linear-gradient(135deg,#160d42,#6936bd);
+  color: white;
+  font-family: Arial,sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+.box {
+  background: white;
+  color: #28134d;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 22px;
+}
+h1 { color: #6834bd; }
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 0;
+  border-radius: 12px;
+  background: #6834bd;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:disabled { cursor: default; }
+#result { font-size: 21px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>🎤 ΣΠΥΡΟΕΚΠΟΜΠΗ</h1>
+<h2>Το μεγάλο κουίζ!</h2>
+<p>Πόσο καλά γνωρίζεις την ιστορία της εκπομπής;</p>
+
+<div id="game">
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="progress"></p>
+</div>
+
+<div id="result" style="display:none"></div>
+<button id="restart" style="display:none" onclick="startGame()">🔄 Ξαναπαίξε</button>
+</div>
+
+<script>
+const questions = [
+{
+q:"Από ποια χρονιά υπάρχει η Σπυροεκπομπή;",
+a:["2020","2021","2022","2024"],
+correct:2
+},
+{
+q:"Πού γυρίστηκε το πρώτο επεισόδιο;",
+a:["Σε στούντιο","Στο μεγάλο μπαλκόνι της γιαγιάς","Σε σχολείο","Σε πάρκο"],
+correct:1
+},
+{
+q:"Τι κάνατε στο πρώτο επεισόδιο;",
+a:["Παίζατε παιχνίδια","Μιλούσατε για διάφορα θέματα","Τραγουδούσατε","Χορεύατε"],
+correct:1
+},
+{
+q:"Ποιος είχε την ιδέα να δημιουργήσει τη Σπυροεκπομπή;",
+a:["Η γιαγιά","Οι φίλοι","Ο Σπύρος","Η οικογένεια"],
+correct:2
+},
+{
+q:"Ποιος είναι ο παρουσιαστής της Σπυροεκπομπής;",
+a:["Γιώργος","Χρήστος","Σπύρος","Κώστας"],
+correct:2
+}
+];
+
+let current=0;
+let score=0;
+let locked=false;
+
+function startGame(){
+current=0;
+score=0;
+locked=false;
+document.getElementById("game").style.display="block";
+document.getElementById("result").style.display="none";
+document.getElementById("restart").style.display="none";
+showQuestion();
+}
+
+function showQuestion(){
+locked=false;
+let q=questions[current];
+document.getElementById("question").textContent=q.q;
+document.getElementById("progress").textContent=
+"Ερώτηση "+(current+1)+" από "+questions.length;
+
+let area=document.getElementById("answers");
+area.innerHTML="";
+
+q.a.forEach((answer,index)=>{
+let b=document.createElement("button");
+b.textContent=answer;
+b.onclick=()=>choose(index);
+area.appendChild(b);
+});
+}
+
+function choose(index){
+if(locked)return;
+locked=true;
+
+let q=questions[current];
+let buttons=document.querySelectorAll("#answers button");
+
+if(index===q.correct)score++;
+
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===q.correct)b.style.background="#159447";
+else if(i===index)b.style.background="#d13b3b";
+});
+
+setTimeout(()=>{
+current++;
+if(current<questions.length)showQuestion();
+else finish();
+},1000);
+}
+
+function finish(){
+document.getElementById("game").style.display="none";
+let result=document.getElementById("result");
+result.style.display="block";
+
+result.innerHTML=
+"🏆 ΤΕΛΟΣ ΚΟΥΙΖ!<br><br>"+
+"Σωστές απαντήσεις: "+score+"/"+questions.length+
+"<br><br>"+
+(score===5?"Είσαι σούπερ φαν της Σπυροεκπομπής! 🎉":
+"Μπορείς να τα πας ακόμα καλύτερα! 🎤");
+
+document.getElementById("restart").style.display="block";
+}
+
+startGame();
+</script>
+</body>
+  </html>
