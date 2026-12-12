@@ -4,419 +4,958 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Σπυροεκπομπή</title>
+<title>Σπυροεκπομπή | Official</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b18;color:white;font-family:Arial,sans-serif}
-header{background:#151a30;padding:22px;text-align:center}
-header h1{margin:0;color:#ffca28;font-size:30px}
-header p{color:#cbd0e5}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;background:#202642;padding:12px;position:sticky;top:0;z-index:5}
-button,select,input{font:inherit}
-nav button,.btn{border:0;border-radius:10px;padding:11px 14px;background:#39466d;color:white;cursor:pointer}
-nav button:hover,.btn:hover{background:#586ba5}
-main{max-width:900px;margin:auto;padding:16px}
-section{display:none;background:#151a30;border:1px solid #303957;border-radius:16px;padding:20px;margin:16px 0}
-section.active{display:block}
-h2{color:#ffca28}
-.card{background:#202744;padding:16px;border-radius:12px;margin:12px 0}
-.btn{margin:5px}
-input,select{background:#0d1327;color:white;border:1px solid #65739b;border-radius:9px;padding:12px;max-width:100%}
-.answer{display:block;width:100%;text-align:left;margin:8px 0;background:#303c60}
-#quizResult,#reactionResult,#vipMessage{font-weight:bold;margin-top:12px}
-#reactionBox{height:190px;border-radius:14px;background:#303c60;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:bold;cursor:pointer;user-select:none;padding:15px}
-#bbBoard{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:390px;margin:15px auto}
-.cell{aspect-ratio:1;background:#303957;border-radius:5px;min-width:0}
-.cell.filled{background:#ffca28}
-#pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.piece{background:#303c60;padding:10px;border:2px solid transparent;border-radius:10px;cursor:pointer}
-.piece.selected{border-color:#ffca28}
-.piece span{display:inline-block;width:15px;height:15px;background:#ffca28;margin:2px;border-radius:3px}
-#vipContent{display:none}
-footer{text-align:center;color:#929bb9;padding:25px}
-.small{color:#b9c2dd;font-size:14px}
+
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 50% 0%,#27215c 0%,transparent 48%),
+ #080b19;
+ color:white;
+ font-family:'Outfit',Arial,sans-serif;
+}
+
+header{
+ background:rgba(10,13,31,.96);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid #34345b;
+ padding:17px 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+
+.logo span{
+ background:linear-gradient(90deg,#a69aff,#55c9ff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.dots{
+ background:linear-gradient(135deg,#5144a5,#292b61);
+ color:white;
+ border:1px solid #7770c9;
+ border-radius:12px;
+ font-size:27px;
+ padding:5px 15px;
+ cursor:pointer;
+ box-shadow:0 0 18px #7564ff44;
+}
+
+.menu{
+ display:none;
+ position:absolute;
+ right:0;
+ top:58px;
+ background:#151a34;
+ border:1px solid #514b8c;
+ border-radius:14px;
+ width:230px;
+ padding:8px;
+ box-shadow:0 15px 50px #000b;
+}
+
+.menu button{
+ display:block;
+ width:100%;
+ padding:13px;
+ background:transparent;
+ border:0;
+ color:white;
+ text-align:left;
+ font-family:inherit;
+ font-size:16px;
+ font-weight:600;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+.menu button:hover{
+ background:linear-gradient(90deg,#40377e,#252d58);
+}
+
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:28px 20px;
+ min-height:75vh;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:90px 25px;
+ border:1px solid #6e5cba;
+ border-radius:25px;
+ background:
+ radial-gradient(circle at 85% 20%,#7454c988,transparent 35%),
+ radial-gradient(circle at 10% 100%,#3155a988,transparent 40%),
+ linear-gradient(135deg,#171b43,#29205d,#111b3b);
+ box-shadow:0 20px 60px #0006;
+ margin-bottom:28px;
+}
+
+.hero h1{
+ font-size:clamp(35px,6vw,65px);
+ font-weight:900;
+ letter-spacing:-2px;
+ line-height:1.08;
+ margin:0 auto 20px;
+ background:linear-gradient(90deg,#fff,#c8c0ff,#8bd9ff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero h2{
+ color:white;
+ font-size:32px;
+ font-weight:800;
+}
+
+.hero p{
+ max-width:700px;
+ margin:15px auto 25px;
+ color:#d3d8f4;
+ font-size:18px;
+ line-height:1.8;
+}
+
+.card{
+ background:linear-gradient(145deg,#191f3d,#11172e);
+ border:1px solid #343e69;
+ border-radius:19px;
+ padding:27px;
+ margin:20px 0;
+ box-shadow:0 10px 30px #0003;
+ transition:.25s;
+}
+
+.card:hover{
+ transform:translateY(-3px);
+ border-color:#8276ed;
+}
+
+.card h2{
+ color:#b6aaff;
+ font-size:25px;
+ font-weight:800;
+}
+
+.card h3{
+ font-size:21px;
+ font-weight:800;
+ color:white;
+}
+
+.card p,.card li{
+ color:#c4cce5;
+ font-size:16px;
+ line-height:1.8;
+}
+
+.btn{
+ background:linear-gradient(110deg,#725cff,#477eea);
+ border:1px solid #9385ff;
+ border-radius:11px;
+ padding:13px 22px;
+ color:white;
+ font-family:inherit;
+ font-weight:700;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px 3px;
+ box-shadow:0 5px 20px #6555ff44;
+ transition:.2s;
+}
+
+.btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 8px 25px #6555ff77;
+}
+
+.secondary{
+ background:#252e50;
+ border-color:#4a5985;
+}
+
+input,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #414b76;
+ background:#0c1229;
+ color:white;
+ border-radius:9px;
+ margin:8px 0;
+ font-family:inherit;
+ font-size:15px;
+}
+
+input:focus,textarea:focus{
+ outline:1px solid #9182ff;
+}
+
+footer{
+ text-align:center;
+ padding:35px;
+ background:#0c1022;
+ border-top:1px solid #333b63;
+ color:#929bbc;
+}
+
+.small{
+ color:#aab2ce;
+ font-size:13px;
+}
+
+/* QUIZ */
+
+.question{
+ font-size:20px;
+ font-weight:800;
+}
+
+.answers button{
+ display:block;
+ width:100%;
+ margin:9px 0;
+ text-align:left;
+}
+
+/* REACTION */
+
+#reaction{
+ width:100%;
+ height:150px;
+ background:#b72f46;
+ border:0;
+ color:white;
+ border-radius:14px;
+ font-size:23px;
+ font-family:inherit;
+ font-weight:800;
+ cursor:pointer;
+}
+
+#reaction.ready{background:#249d65}
+
+/* BLOCK BLAST */
+
+#board{
+ display:grid;
+ grid-template-columns:repeat(8,1fr);
+ gap:4px;
+ max-width:400px;
+ margin:15px auto;
+ background:#10172b;
+ padding:7px;
+ border-radius:12px;
+}
+
+.cell{
+ aspect-ratio:1;
+ background:#252e49;
+ border-radius:4px;
+ cursor:pointer;
+}
+
+.cell.filled{
+ background:linear-gradient(135deg,#a18aff,#5a68ff);
+ box-shadow:0 0 7px #8175ff55;
+}
+
+.pieces{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
+.piece{
+ display:grid;
+ gap:3px;
+ padding:8px;
+ background:#202943;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+.piece.selected{outline:2px solid white}
+
+.piece div{
+ width:22px;
+ height:22px;
+ border-radius:3px;
+}
+
+@media(max-width:600px){
+ header{padding:15px}
+ .logo{font-size:23px}
+ main{padding:18px 13px}
+ .hero{padding:65px 18px}
+ .hero h1{font-size:39px}
+ .card{padding:21px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>ΣΠΥΡΟΕΚΠΟΜΠΗ</h1>
-<p>Καλώς ήρθες στον κόσμο της Σπυροεκπομπής!</p>
-</header>
+ <div class="logo">Σπυρο<span>εκπομπή</span></div>
 
-<nav>
-<button onclick="showPage('home')">Αρχική</button>
-<button onclick="showPage('show')">Εκπομπή</button>
-<button onclick="showPage('quiz')">Quiz</button>
-<button onclick="showPage('mini')">Mini Game</button>
-<button onclick="showPage('block')">Block Blast</button>
-<button onclick="showPage('music')">Music Studio</button>
-<button onclick="showPage('vip')">VIP</button>
-<button onclick="showPage('contact')">Επικοινωνία</button>
-</nav>
+ <div style="position:relative">
+  <button class="dots" onclick="toggleMenu()">⋮</button>
+
+  <div class="menu" id="menu">
+   <button onclick="showPage('home')">⌂ Αρχική</button>
+   <button onclick="showPage('show')">📺 Η εκπομπή</button>
+   <button onclick="showPage('sections')">📂 Ενότητες</button>
+   <button onclick="showPage('games')">🎮 Παιχνίδια</button>
+   <button onclick="showPage('contact')">✉ Επικοινωνία</button>
+   <button onclick="showPage('vip')">🔒 VIP</button>
+  </div>
+ </div>
+</header>
 
 <main>
 
-<section id="home" class="active">
-<h2>Καλώς ήρθες!</h2>
-<div class="card">
-<h3>Η επίσημη σελίδα της Σπυροεκπομπής!</h3>
-<p>Παιχνίδια, μουσική, quiz και αποκλειστικό περιεχόμενο σε περιμένουν!</p>
-</div>
-<button class="btn" onclick="showPage('quiz')">Παίξε το Quiz</button>
-<button class="btn" onclick="showPage('block')">Παίξε Block Blast</button>
+<!-- ΑΡΧΙΚΗ -->
+
+<section id="home" class="page active">
+
+ <div class="hero">
+  <h1>Καλώς ήρθατε στη Σπυροεκπομπή!</h1>
+  <p>
+   Το επίσημο διαδικτυακό σπίτι της αγαπημένης σας εκπομπής!
+   Ψυχαγωγία, γέλιο, προκλήσεις και μοναδικές στιγμές
+   σας περιμένουν.
+  </p>
+  <button class="btn" onclick="showPage('show')">
+   Γνωρίστε την εκπομπή
+  </button>
+  <button class="btn secondary" onclick="showPage('games')">
+   Ανακαλύψτε τα παιχνίδια
+  </button>
+ </div>
+
+ <div class="card">
+  <h2>📺 Η ιστορία μας</h2>
+  <h3>Από το 2022 μέχρι σήμερα!</h3>
+  <p>
+   Η Σπυροεκπομπή υπάρχει από το 2022 και προσφέρει
+   ψυχαγωγία, διασκέδαση και αξέχαστες τηλεοπτικές στιγμές!
+  </p>
+  <p>
+   Μέσα από τα επεισόδιά μας μπορείτε να παρακολουθήσετε
+   προκλήσεις, δοκιμασίες, αστεία περιστατικά,
+   εκπλήξεις και πολλά άλλα ωραία πράγματα.
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>🎬 Παρακολουθήστε τα επεισόδια</h2>
+  <p>
+   Κάθε επεισόδιο κρύβει και μια διαφορετική εμπειρία!
+   Δείτε τις δοκιμασίες, τις περιπέτειες και τις
+   ξεχωριστές στιγμές που κάνουν τη Σπυροεκπομπή μοναδική.
+  </p>
+  <p>
+   Μείνετε συντονισμένοι για νέες κυκλοφορίες
+   και ακόμα περισσότερη ψυχαγωγία!
+  </p>
+  <button class="btn" onclick="showPage('sections')">
+   Δείτε τις ενότητες
+  </button>
+ </div>
+
+ <div class="card">
+  <h2>🔐 Αποκλειστικό VIP περιεχόμενο</h2>
+  <p>
+   Με τον ειδικό κωδικό που σας έδωσε ο Σπύρος,
+   μπορείτε να αποκτήσετε πρόσβαση σε ξεχωριστά επεισόδια,
+   αποκλειστικό περιεχόμενο και βίντεο από προηγούμενα χρόνια!
+  </p>
+  <p>
+   Ανακαλύψτε παλιές στιγμές, σπάνια βίντεο
+   και υλικό που δεν είναι διαθέσιμο σε όλους.
+  </p>
+  <button class="btn" onclick="showPage('vip')">
+   Είσοδος στη VIP ζώνη
+  </button>
+ </div>
+
+ <div class="card">
+  <h2>🎯 Προκλήσεις και δοκιμασίες</h2>
+  <p>
+   Στη Σπυροεκπομπή τίποτα δεν είναι δεδομένο!
+   Διασκεδαστικές δοκιμασίες, απρόβλεπτες προκλήσεις
+   και στιγμές που θα σας κάνουν να γελάσετε.
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>🎮 Παίξτε μαζί μας!</h2>
+  <p>
+   Δοκιμάστε τα παιχνίδια της ιστοσελίδας,
+   απαντήστε σε ερωτήσεις και προσπαθήστε
+   να πετύχετε το καλύτερο σκορ!
+  </p>
+  <button class="btn" onclick="showPage('games')">
+   Μετάβαση στα παιχνίδια
+  </button>
+ </div>
+
+ <div class="card">
+  <h2>⭐ Γιατί να παρακολουθήσετε;</h2>
+  <ul>
+   <li>Πρωτότυπες ιδέες και δοκιμασίες.</li>
+   <li>Αστείες και αξέχαστες στιγμές.</li>
+   <li>Επεισόδια από διαφορετικές χρονιές.</li>
+   <li>Αποκλειστικό VIP περιεχόμενο.</li>
+   <li>Παιχνίδια και εκπλήξεις.</li>
+  </ul>
+ </div>
+
+ <div class="hero">
+  <h2>Η Σπυροεκπομπή συνεχίζεται!</h2>
+  <p>
+   Από το 2022 δημιουργούμε αναμνήσεις.
+   Σας ευχαριστούμε που είστε μέρος αυτής της διαδρομής!
+  </p>
+  <button class="btn" onclick="showPage('contact')">
+   Επικοινωνήστε μαζί μας
+  </button>
+ </div>
+
 </section>
 
-<section id="show">
-<h2>Η εκπομπή</h2>
-<div class="card">
-<h3>Σπυροεκπομπή</h3>
-<p>Μια εκπομπή γεμάτη διασκέδαση, παιχνίδια και εκπλήξεις!</p>
-<p>Παρουσιαστής: Σπύρος</p>
-<p>Η Σπυροεκπομπή υπάρχει από το 2022!</p>
-</div>
+<!-- Η ΕΚΠΟΜΠΗ -->
+
+<section id="show" class="page">
+ <div class="hero">
+  <h1>Η Σπυροεκπομπή</h1>
+  <p>Μια ξεχωριστή ψυχαγωγική εμπειρία από το 2022!</p>
+ </div>
+
+ <div class="card">
+  <h2>Η δική μας ιστορία</h2>
+  <p>
+   Η Σπυροεκπομπή είναι μια ψυχαγωγική εκπομπή
+   με αστείες στιγμές, προκλήσεις, δοκιμασίες
+   και πολλές εκπλήξεις.
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>Το πρόγραμμά μας</h2>
+  <p>
+   Παρακολουθήστε επεισόδια και ανακαλύψτε
+   όσα συμβαίνουν πίσω από κάθε εκπομπή!
+  </p>
+ </div>
 </section>
 
-<section id="quiz">
-<h2>Quiz Σπυροεκπομπής</h2>
-<div class="card">
-<p id="question">Πόσα χρόνια υπάρχει η Σπυροεκπομπή;</p>
-<div id="answers"></div>
-<p id="quizResult"></p>
-<p>Βαθμολογία: <span id="quizScore">0</span></p>
-<button class="btn" onclick="nextQuestion()">Επόμενη ερώτηση</button>
-<button class="btn" onclick="restartQuiz()">Ξανά από την αρχή</button>
-</div>
+<!-- ΕΝΟΤΗΤΕΣ -->
+
+<section id="sections" class="page">
+ <div class="hero">
+  <h1>Οι ενότητές μας</h1>
+  <p>Ανακαλύψτε τον κόσμο της Σπυροεκπομπής.</p>
+ </div>
+
+ <div class="card">
+  <h2>🎯 Προκλήσεις</h2>
+  <p>Μικρές και μεγάλες δοκιμασίες.</p>
+ </div>
+
+ <div class="card">
+  <h2>😂 Αστείες στιγμές</h2>
+  <p>Οι πιο διασκεδαστικές στιγμές της εκπομπής.</p>
+ </div>
+
+ <div class="card">
+  <h2>🎬 Επεισόδια</h2>
+  <p>Εδώ θα μπορείς να προσθέτεις τα επεισόδιά σου.</p>
+  <p class="small">Τα βίντεο χρειάζονται να προστεθούν από τον διαχειριστή.</p>
+ </div>
 </section>
 
-<section id="mini">
-<h2>Mini Game: Δοκίμασε τα αντανακλαστικά σου!</h2>
-<p>Πάτησε Έναρξη και μετά πάτησε το πλαίσιο μόλις γίνει πράσινο!</p>
-<button class="btn" onclick="startReaction()">Έναρξη</button>
-<div id="reactionBox" onclick="reactionClick()">Πάτησε Έναρξη!</div>
-<p id="reactionResult"></p>
+<!-- ΠΑΙΧΝΙΔΙΑ -->
+
+<section id="games" class="page">
+ <div class="hero">
+  <h1>Παιχνίδια</h1>
+  <p>Ώρα για διασκέδαση! Δοκίμασε τις ικανότητές σου.</p>
+ </div>
+
+ <div class="card">
+  <h3>❓ Quiz Σπυροεκπομπής</h3>
+  <p>Πόσο καλά γνωρίζεις την εκπομπή;</p>
+  <button class="btn" onclick="showPage('quiz')">Παίξε τώρα</button>
+ </div>
+
+ <div class="card">
+  <h3>⚡ Reaction Game</h3>
+  <p>Πόσο γρήγορα αντιδράς;</p>
+  <button class="btn" onclick="showPage('reactionPage')">Παίξε τώρα</button>
+ </div>
+
+ <div class="card">
+  <h3>🟪 Block Blast</h3>
+  <p>Βάλε τα κομμάτια και συμπλήρωσε γραμμές!</p>
+  <button class="btn" onclick="showPage('block')">Παίξε τώρα</button>
+ </div>
+
+ <div class="card">
+  <h3>🎵 Μουσική και ήχοι</h3>
+  <button class="btn" onclick="music()">Μουσική ON/OFF</button>
+  <button class="btn secondary" onclick="sound()">Ηχητικά εφέ ON/OFF</button>
+ </div>
 </section>
 
-<section id="block">
-<h2>Block Blast</h2>
-<p>Διάλεξε ένα κομμάτι και πάτησε σε ένα κελί του πίνακα για να το τοποθετήσεις. Γέμισε ολόκληρες γραμμές ή στήλες για να τις καθαρίσεις!</p>
-<p>Βαθμολογία: <strong id="bbScore">0</strong></p>
-<div id="pieces"></div>
-<div id="bbBoard"></div>
-<p id="bbMessage">Διάλεξε ένα κομμάτι για να ξεκινήσεις.</p>
-<button class="btn" onclick="newBlockGame()">Νέο παιχνίδι</button>
+<!-- QUIZ -->
+
+<section id="quiz" class="page">
+ <div class="hero">
+  <h1>Quiz</h1>
+  <p>Δοκίμασε τις γνώσεις σου για τη Σπυροεκπομπή!</p>
+ </div>
+
+ <div class="card">
+  <div id="quizContent"></div>
+  <p id="quizScore"></p>
+ </div>
 </section>
 
-<section id="music">
-<h2>Music Studio</h2>
-<p>Διάλεξε μουσική και πάτησε Play. Δεν χρειάζεται να ανεβάσεις αρχεία ήχου!</p>
-<div class="card">
-<label for="musicStyle">Επίλεξε μουσική:</label><br><br>
-<select id="musicStyle">
-<option value="party">Party</option>
-<option value="gaming">Gaming</option>
-<option value="piano">Piano</option>
-<option value="relax">Relax</option>
-<option value="action">Action</option>
-<option value="funny">Funny</option>
-<option value="cinematic">Cinematic</option>
-<option value="intro">Intro Σπυροεκπομπής</option>
-</select>
-<br><br>
-<button class="btn" onclick="playMusic()">▶ Play</button>
-<button class="btn" onclick="pauseMusic()">⏸ Pause</button>
-<button class="btn" onclick="stopMusic()">⏹ Stop</button>
-<p id="musicStatus">Η μουσική είναι σταματημένη.</p>
-</div>
+<!-- REACTION -->
+
+<section id="reactionPage" class="page">
+ <div class="hero">
+  <h1>Reaction Game</h1>
+  <p>Δείξε πόσο γρήγορα αντιδράς!</p>
+ </div>
+
+ <div class="card">
+  <p>Πάτησε το κουμπί όταν γίνει πράσινο.</p>
+  <button id="reaction" onclick="reactionClick()">Περίμενε...</button>
+  <p id="reactionResult">Ετοιμάσου!</p>
+  <button class="btn" onclick="startReaction()">Ξανά παίξε</button>
+ </div>
 </section>
 
-<section id="vip">
-<h2>VIP Περιοχή</h2>
-<p>Βάλε τον μυστικό κωδικό για να ξεκλειδώσεις τα αποκλειστικά!</p>
-<input id="vipCode" type="password" placeholder="Κωδικός VIP">
-<button class="btn" onclick="unlockVIP()">Ξεκλείδωμα</button>
-<p id="vipMessage"></p>
-<div id="vipContent" class="card">
-<h3>Καλώς ήρθες στα VIP!</h3>
-<h4>Αποκλειστικά βίντεο</h4>
-<video controls width="100%" src="video1.mp4"></video>
-<video controls width="100%" src="video2.mp4"></video>
-<p class="small">Για να εμφανιστούν τα βίντεο, ανέβασε τα αρχεία video1.mp4 και video2.mp4 στον ίδιο φάκελο με το index.html.</p>
-<h4>VIP νέα</h4>
-<p>Καλωσήρθες στην αποκλειστική περιοχή της Σπυροεκπομπής!</p>
-</div>
+<!-- BLOCK BLAST -->
+
+<section id="block" class="page">
+ <div class="hero">
+  <h1>Block Blast</h1>
+  <p>Συμπλήρωσε γραμμές και συγκέντρωσε πόντους!</p>
+ </div>
+
+ <div class="card">
+  <h3>Σκορ: <span id="score">0</span></h3>
+  <div id="board"></div>
+  <h3>Επίλεξε κομμάτι:</h3>
+  <div class="pieces" id="pieces"></div>
+  <p id="blockMessage" class="small">Διάλεξε ένα κομμάτι.</p>
+  <button class="btn" onclick="newBlockGame()">Νέο παιχνίδι</button>
+ </div>
 </section>
 
-<section id="contact">
-<h2>Επικοινωνία</h2>
-<p>Καλώς ήρθες στη σελίδα επικοινωνίας της Σπυροεκπομπής!</p>
-<p>Περισσότερες πληροφορίες σύντομα.</p>
+<!-- VIP -->
+
+<section id="vip" class="page">
+ <div class="hero">
+  <h1>VIP ZONE</h1>
+  <p>Ο αποκλειστικός κόσμος της Σπυροεκπομπής!</p>
+ </div>
+
+ <div class="card">
+  <h2>🔐 Πρόσβαση VIP</h2>
+  <p>Βάλε τον κωδικό που σου έδωσε ο Σπύρος.</p>
+  <input id="vipCode" type="password" placeholder="Κωδικός πρόσβασης">
+  <button class="btn" onclick="unlockVIP()">Ξεκλείδωμα</button>
+  <p id="vipMessage"></p>
+ </div>
+
+ <div class="card" id="vipContent" style="display:none">
+  <h2>🎉 Καλώς ήρθες στο VIP!</h2>
+  <p>Αποκλειστικά επεισόδια και περιεχόμενο προηγούμενων χρόνων.</p>
+
+  <h3>Αποκλειστικό βίντεο 1</h3>
+  <video controls playsinline width="100%" src="video1.mp4"></video>
+
+  <h3>Αποκλειστικό βίντεο 2</h3>
+  <video controls playsinline width="100%" src="video2.mp4"></video>
+ </div>
+</section>
+
+<!-- ΕΠΙΚΟΙΝΩΝΙΑ -->
+
+<section id="contact" class="page">
+ <div class="hero">
+  <h1>Επικοινωνία</h1>
+  <p>Θέλεις να επικοινωνήσεις με τη Σπυροεκπομπή;</p>
+ </div>
+
+ <div class="card">
+  <h2>✉ Στείλε μας μήνυμα</h2>
+  <input id="name" placeholder="Το όνομά σου">
+  <textarea id="message" rows="5" placeholder="Το μήνυμά σου"></textarea>
+  <button class="btn" onclick="sendMessage()">Αποστολή</button>
+  <p id="contactResult"></p>
+ </div>
 </section>
 
 </main>
 
-<footer>© Σπυροεκπομπή</footer>
+<footer>
+ <div class="logo">Σπυρο<span>εκπομπή</span></div>
+ <p>Από το 2022 μέχρι σήμερα!</p>
+ <p>© 2026 Σπυροεκπομπή</p>
+</footer>
 
 <script>
+
+/* ΜΕΝΟΥ */
+
+function toggleMenu(){
+ const m=document.getElementById("menu");
+ m.style.display=m.style.display==="block"?"none":"block";
+}
+
 function showPage(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-if(id==="block")drawBoard();
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.getElementById("menu").style.display="none";
+ window.scrollTo(0,0);
 }
 
-// ΗΧΟΙ
+/* ΗΧΟΙ */
+
+let soundOn=true;
+let musicOn=false;
 let audioContext=null;
-function getAudio(){
-if(!audioContext){
-audioContext=new (window.AudioContext||window.webkitAudioContext)();
-}
-if(audioContext.state==="suspended") audioContext.resume();
-return audioContext;
-}
-function beep(freq=600,duration=0.18,type="sine"){
-const ctx=getAudio();
-const osc=ctx.createOscillator();
-const gain=ctx.createGain();
-osc.type=type;
-osc.frequency.value=freq;
-gain.gain.setValueAtTime(0.0001,ctx.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.15,ctx.currentTime+0.02);
-gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+duration);
-osc.connect(gain);gain.connect(ctx.destination);
-osc.start();osc.stop(ctx.currentTime+duration+0.03);
-}
-function correctSound(){beep(750,.15);setTimeout(()=>beep(1000,.2),130)}
-function wrongSound(){beep(180,.3,"sawtooth")}
+let musicTimer=null;
 
-// QUIZ
+function tone(freq,duration){
+ if(!soundOn)return;
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+
+  const o=audioContext.createOscillator();
+  const g=audioContext.createGain();
+  o.frequency.value=freq;
+  g.gain.value=0.07;
+  o.connect(g);
+  g.connect(audioContext.destination);
+  o.start();
+  g.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+duration);
+  o.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+function sound(){
+ soundOn=!soundOn;
+ alert(soundOn?"Τα ηχητικά εφέ ενεργοποιήθηκαν":"Τα ηχητικά εφέ απενεργοποιήθηκαν");
+}
+
+function music(){
+ if(!musicOn){
+  musicOn=true;
+  const notes=[261,329,392,329,293,349,440,349];
+  let i=0;
+  musicTimer=setInterval(()=>{
+   if(musicOn)tone(notes[i++%notes.length],0.3);
+  },400);
+ }else{
+  musicOn=false;
+  clearInterval(musicTimer);
+ }
+}
+
+/* QUIZ */
+
 const questions=[
-{q:"Πόσα χρόνια υπάρχει η Σπυροεκπομπή;",a:["Από το 2020","Από το 2022","Από το 2025"],correct:1},
-{q:"Πού γυρίστηκε το πρώτο επεισόδιο;",a:["Στο μεγάλο μπαλκόνι της γιαγιάς","Σε τηλεοπτικό στούντιο","Στο σχολείο"],correct:0},
-{q:"Ποιος παρουσιάζει τη Σπυροεκπομπή;",a:["Ο Γιώργος","Ο Νίκος","Ο Σπύρος"],correct:2}
+ {
+  q:"Πόσα χρόνια υπάρχει η Σπυροεκπομπή;",
+  a:["Από το 2020","Από το 2022","Από το 2025"],
+  correct:1
+ },
+ {
+  q:"Πού γυρίστηκε το πρώτο επεισόδιο;",
+  a:["Στο σχολείο","Στο μεγάλο μπαλκόνι της γιαγιάς","Στο στούντιο"],
+  correct:1
+ },
+ {
+  q:"Τι είδους εκπομπή είναι;",
+  a:["Ψυχαγωγική","Αθλητική","Ειδήσεων"],
+  correct:0
+ }
 ];
-let qIndex=0,score=0,answered=false;
-function renderQuestion(){
-answered=false;
-const q=questions[qIndex];
-document.getElementById("question").textContent=q.q;
-document.getElementById("quizResult").textContent="";
-const box=document.getElementById("answers");
-box.innerHTML="";
-q.a.forEach((answer,i)=>{
-const b=document.createElement("button");
-b.className="btn answer";
-b.textContent=answer;
-b.onclick=()=>answerQuestion(i);
-box.appendChild(b);
-});
-document.getElementById("quizScore").textContent=score;
-}
-function answerQuestion(i){
-if(answered)return;
-answered=true;
-if(i===questions[qIndex].correct){
-score++;correctSound();
-document.getElementById("quizResult").textContent="Σωστό! Μπράβο!";
-}else{
-wrongSound();
-document.getElementById("quizResult").textContent="Λάθος! Δοκίμασε την επόμενη.";
-}
-document.getElementById("quizScore").textContent=score;
-}
-function nextQuestion(){
-qIndex=(qIndex+1)%questions.length;
-renderQuestion();
-}
-function restartQuiz(){qIndex=0;score=0;renderQuestion()}
-renderQuestion();
 
-// MINI GAME
-let reactionTimer=null,reactionStart=0,reactionReady=false,reactionWaiting=false;
+let qi=0;
+let points=0;
+
+function renderQuiz(){
+ const q=questions[qi];
+
+ document.getElementById("quizContent").innerHTML=
+ `<p class="small">Ερώτηση ${qi+1} από ${questions.length}</p>
+ <p class="question">${q.q}</p>
+ <div class="answers">
+ ${q.a.map((a,i)=>`<button class="btn secondary" onclick="answer(${i})">${a}</button>`).join("")}
+ </div>`;
+}
+
+function answer(i){
+ if(i===questions[qi].correct){
+  points++;
+  tone(650,0.2);
+ }else{
+  tone(180,0.3);
+ }
+
+ qi++;
+
+ if(qi<questions.length){
+  renderQuiz();
+ }else{
+  document.getElementById("quizContent").innerHTML=
+  `<h3>Τέλος Quiz!</h3>
+  <p>Το σκορ σου: ${points}/${questions.length}</p>
+  <button class="btn" onclick="resetQuiz()">Ξανά από την αρχή</button>`;
+ }
+}
+
+function resetQuiz(){
+ qi=0;
+ points=0;
+ renderQuiz();
+}
+
+renderQuiz();
+
+/* REACTION GAME */
+
+let reactionReady=false;
+let reactionStart=0;
+let reactionTimer=null;
+
 function startReaction(){
-clearTimeout(reactionTimer);
-reactionReady=false;reactionWaiting=true;
-const box=document.getElementById("reactionBox");
-box.style.background="#303c60";
-box.textContent="Περίμενε να γίνει πράσινο...";
-document.getElementById("reactionResult").textContent="";
-const delay=1500+Math.random()*3000;
-reactionTimer=setTimeout(()=>{
-reactionWaiting=false;reactionReady=true;reactionStart=Date.now();
-box.style.background="#168b53";
-box.textContent="ΠΑΤΑ ΤΩΡΑ!";
-},delay);
+ clearTimeout(reactionTimer);
+ reactionReady=false;
+
+ const b=document.getElementById("reaction");
+ b.classList.remove("ready");
+ b.textContent="Περίμενε...";
+
+ document.getElementById("reactionResult").textContent="Μην πατήσεις ακόμη!";
+
+ reactionTimer=setTimeout(()=>{
+  reactionReady=true;
+  reactionStart=performance.now();
+  b.classList.add("ready");
+  b.textContent="ΠΑΤΑ ΤΩΡΑ!";
+ },1500+Math.random()*3500);
 }
+
 function reactionClick(){
-const box=document.getElementById("reactionBox");
-if(reactionWaiting){
-clearTimeout(reactionTimer);reactionWaiting=false;
-box.textContent="Πάτησες πολύ νωρίς! Ξαναδοκίμασε.";
-document.getElementById("reactionResult").textContent="Προσπάθησε ξανά!";
-wrongSound();return;
-}
-if(!reactionReady)return;
-const time=Date.now()-reactionStart;
-reactionReady=false;
-box.style.background="#303c60";
-box.textContent="Ολοκληρώθηκε!";
-document.getElementById("reactionResult").textContent="Ο χρόνος σου: "+time+" ms";
-correctSound();
+ if(!reactionReady){
+  clearTimeout(reactionTimer);
+  document.getElementById("reactionResult").textContent="Πρόωρο πάτημα! Δοκίμασε ξανά.";
+  return;
+ }
+
+ const ms=Math.round(performance.now()-reactionStart);
+ reactionReady=false;
+
+ document.getElementById("reactionResult").textContent="Ο χρόνος σου: "+ms+" ms!";
+ tone(600,0.2);
 }
 
-// BLOCK BLAST
-const BB=8;
-let board=[],bbScore=0,selectedPiece=-1;
-const shapes=[
-[[0,0]],[[0,0],[0,1]],[[0,0],[1,0]],
-[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],
-[[0,0],[0,1],[1,0],[1,1]],
-[[0,0],[1,0],[1,1]],[[0,1],[1,0],[1,1]],
-[[0,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[2,1]],
-[[0,0],[0,1],[0,2],[1,1]]
-];
-let pieces=[];
-function newBlockGame(){
-board=Array.from({length:BB},()=>Array(BB).fill(0));
-bbScore=0;selectedPiece=-1;
-makePieces();drawBoard();drawPieces();
-document.getElementById("bbMessage").textContent="Νέο παιχνίδι! Διάλεξε ένα κομμάτι.";
-}
-function makePieces(){
-pieces=Array.from({length:3},()=>shapes[Math.floor(Math.random()*shapes.length)]);
-}
-function drawBoard(){
-const el=document.getElementById("bbBoard");
-if(!el)return;
-el.innerHTML="";
-for(let r=0;r<BB;r++){
-for(let c=0;c<BB;c++){
-const cell=document.createElement("div");
-cell.className="cell"+(board[r][c]?" filled":"");
-cell.onclick=()=>placePiece(r,c);
-el.appendChild(cell);
-}
-}
-document.getElementById("bbScore").textContent=bbScore;
-}
-function drawPieces(){
-const el=document.getElementById("pieces");
-el.innerHTML="";
-pieces.forEach((shape,i)=>{
-const b=document.createElement("button");
-b.className="piece"+(selectedPiece===i?" selected":"");
-b.onclick=()=>{selectedPiece=i;drawPieces();document.getElementById("bbMessage").textContent="Τώρα πάτησε στο σημείο του πίνακα όπου θέλεις να μπει το κομμάτι.";};
-const maxR=Math.max(...shape.map(p=>p[0]));
-const maxC=Math.max(...shape.map(p=>p[1]));
-for(let r=0;r<=maxR;r++){
-const line=document.createElement("div");
-for(let c=0;c<=maxC;c++){
-const span=document.createElement("span");
-if(shape.some(p=>p[0]===r&&p[1]===c))line.appendChild(span);
-else{const blank=document.createElement("span");blank.style.visibility="hidden";line.appendChild(blank)}
-}
-b.appendChild(line);
-}
-el.appendChild(b);
-});
-}
-function placePiece(row,col){
-if(selectedPiece<0){document.getElementById("bbMessage").textContent="Πρώτα διάλεξε ένα κομμάτι!";return}
-const shape=pieces[selectedPiece];
-const valid=shape.every(([r,c])=>row+r<BB&&col+c<BB&&!board[row+r][col+c]);
-if(!valid){
-document.getElementById("bbMessage").textContent="Δεν χωράει εκεί! Διάλεξε άλλο σημείο.";
-wrongSound();return;
-}
-shape.forEach(([r,c])=>board[row+r][col+c]=1);
-bbScore+=shape.length;
-let cleared=0;
-for(let r=0;r<BB;r++){
-if(board[r].every(v=>v===1)){board[r].fill(0);cleared++}
-}
-for(let c=0;c<BB;c++){
-if(board.every(row=>row[c]===1)){for(let r=0;r<BB;r++)board[r][c]=0;cleared++}
-}
-if(cleared){bbScore+=cleared*10;correctSound()}
-pieces[selectedPiece]=null;
-selectedPiece=-1;
-if(pieces.every(p=>p===null)){
-makePieces();
-}
-drawBoard();drawPieces();
-document.getElementById("bbMessage").textContent=cleared?"Τέλεια! Καθάρισες "+cleared+" γραμμές ή στήλες!":"Ωραία κίνηση!";
-if(!hasMove()){
-document.getElementById("bbMessage").textContent+=" Τέλος παιχνιδιού! Πάτησε Νέο παιχνίδι.";
-}
-}
-function hasMove(){
-return pieces.some(shape=>shape&&board.some((row,r)=>row.some((v,c)=>shape.every(([dr,dc])=>r+dr<BB&&c+dc<BB&&!board[r+dr][c+dc]))));
-}
+/* VIP */
 
-// MUSIC STUDIO
-let musicTimer=null,musicPlaying=false,musicStep=0;
-const melodies={
-party:[523,659,784,659,587,698,880,698],
-gaming:[330,392,494,392,349,440,523,440],
-piano:[262,330,392,523,392,330,294,349],
-relax:[262,330,392,330,294,349,440,349],
-action:[196,262,330,392,330,262,392,523],
-funny:[440,523,440,659,523,392,523,784],
-cinematic:[196,262,330,392,523,392,330,262],
-intro:[262,392,523,659,784,659,523,784]
-};
-function musicNote(){
-if(!musicPlaying)return;
-const style=document.getElementById("musicStyle").value;
-const notes=melodies[style]||melodies.party;
-const freq=notes[musicStep%notes.length];
-const ctx=getAudio();
-const osc=ctx.createOscillator(),gain=ctx.createGain();
-osc.type=style==="piano"?"triangle":"sine";
-osc.frequency.value=freq;
-gain.gain.setValueAtTime(0.0001,ctx.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.11,ctx.currentTime+.03);
-gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+.35);
-osc.connect(gain);gain.connect(ctx.destination);
-osc.start();osc.stop(ctx.currentTime+.38);
-musicStep++;
-}
-function playMusic(){
-getAudio();
-if(musicPlaying)return;
-musicPlaying=true;
-document.getElementById("musicStatus").textContent="Η μουσική παίζει!";
-musicNote();
-musicTimer=setInterval(musicNote,400);
-}
-function pauseMusic(){
-musicPlaying=false;
-clearInterval(musicTimer);
-document.getElementById("musicStatus").textContent="Η μουσική είναι σε παύση.";
-}
-function stopMusic(){
-pauseMusic();musicStep=0;
-document.getElementById("musicStatus").textContent="Η μουσική σταμάτησε.";
-}
-document.getElementById("musicStyle").addEventListener("change",()=>{
-if(musicPlaying){stopMusic();playMusic()}
-});
-
-// VIP
 function unlockVIP(){
-const code=document.getElementById("vipCode").value;
-if(code==="stonaera22"){
-document.getElementById("vipContent").style.display="block";
-document.getElementById("vipMessage").textContent="Ξεκλειδώθηκε! Καλώς ήρθες!";
-correctSound();
-}else{
-document.getElementById("vipMessage").textContent="Λάθος κωδικός. Προσπάθησε ξανά.";
-wrongSound();
-}
+ const code=document.getElementById("vipCode").value;
+
+ if(code==="stonaera22"){
+  document.getElementById("vipContent").style.display="block";
+  document.getElementById("vipMessage").textContent="Επιτυχής πρόσβαση!";
+  tone(750,0.3);
+ }else{
+  document.getElementById("vipMessage").textContent="Λάθος κωδικός!";
+  tone(180,0.3);
+ }
 }
 
-// ΑΡΧΙΚΗ ΚΑΤΑΣΤΑΣΗ
-newBlockGame();
-</script>
-</body>
- </html>
- 
+/* ΕΠΙΚΟΙΝΩΝΙΑ */
+
+function sendMessage(){
+ const n=document.getElementById("name").value.trim();
+ const m=document.getElementById("message").value.trim();
+
+ if(!n||!m){
+  document.getElementById("contactResult").textContent="Συμπλήρωσε και τα δύο πεδία.";
+  return;
+ }
+
+ const subject=encodeURIComponent("Μήνυμα από τη Σπυροεκπομπή");
+ const body=encodeURIComponent("Όνομα: "+n+"\nΜήνυμα: "+m);
+
+ document.getElementById("contactResult").textContent="Άνοιγμα εφαρμογής email...";
+
+ window.location.href="mailto:?subject="+subject+"&body="+body;
+}
+
+/* BLOCK BLAST */
+
+const SIZE=8;
+let grid=[];
+let score=0;
+let selectedPiece=null;
+let availablePieces=[];
+
+const shapes=[
+ [[1,1],[1,1]],
+ [[1,1,1]],
+ [[1],[1],[1]],
+ [[1,1,1],[0,1,0]],
+ [[1,0],[1,0],[1,1]],
+ [[0,1],[0,1],[1,1]],
+ [[1,1,1,1]],
+ [[1],[1],[1],[1]],
+ [[1,1,0],[0,1,1]],
+ [[1,1,1],[1,0,0]],
+ [[1,0],[1,1],[0,1]]
+];
+
+function newBlockGame(){
+ grid=Array.from({length:SIZE},()=>Array(SIZE).fill(0));
+ score=0;
+ selectedPiece=null;
+
+ document.getElementById("score").textContent=score;
+ document.getElementById("blockMessage").textContent="Διάλεξε ένα κομμάτι.";
+
+ makePieces();
+ renderBoard();
+}
+
+function makePieces(){
+ availablePieces=Array.from({length:3},()=>({
+  shape:shapes[Math.floor(Math.random()*shapes.length)],
+  used:false
+ }));
+ renderPieces();
+}
+
+function renderPieces(){
+ const el=document.getElementById("pieces");
+ el.innerHTML="";
+
+ availablePieces.forEach((p,index)=>{
+  if(p.used)return;
+
+  const div=document.createElement("div");
+  div.className="piece"+(selectedPiece===index?" selected":"");
+
+  const width=Math.max(...p.shape.map(r=>r.length));
+  div.style.gridTemplateColumns=`repeat(${width},22px)`;
+
+  p.shape.forEach(row=>{
+   for(let x=0;x<width;x++){
+    const c=document.createElement("div");
+    if(row[x])c.style.background="#8175ff";
+    else c.style.background="transparent";
+    div.appendChild(c);
+   }
+  });
+
+  div.onclick=()=>{
+   selectedPiece=index;
+   renderPieces();
+  };
+
+  el.appendChild(div);
+ });
+}
+
+function renderBoard(){
+ const b=document.getElementById("board");
+ b.innerHTML="";
+
+ for(let y=0;y<SIZE;y++){
+  for(let x=0;x<SIZE;x++){
+   const c=document.createElement("div");
+   c.className="cell"+(grid[y][x]?" filled":"");
+   c.onclick=()=>placePiece(x,y);
+   b.appendChild(c);
+  }
+ }
+}
+
+function canPlace(shape,x,y){
+ for(let dy=0;dy<shape.length;dy++){
+  for(let dx=0;dx<shape[dy].length;dx++){
+   if(!shape[dy][dx])continue;
+
+   const nx=x+dx;
+   const ny=y+dy;
+
+   if(nx>=SIZE||ny>=SIZE||grid[ny][nx])return false;
+  }
+ }
+ return true;
+}
+
+function placePiece(x,y){
+ if(selectedPiece===null)return;
+
+ const p=availablePieces[selectedPiece];
+ if(!p||p.used)return;
+
+ if(!canPlace(p.shape,x,y)){
+  document.getElementById("blockMessage").textContent="Δεν χωράει εκεί το κομμάτι!";
+  return;
+ }
+
+ for(let dy=0;dy<p.shape.length;dy++){
+  for(let dx=0;dx<p.shape[dy].length;dx++){
+   if(p.shape[dy][dx])grid[y+dy][x+dx]=1;
+  }
+ }
+
+ p.used=true;
+ score+=5;
+
+ clearLines();
+
+ selectedPiece=null;
+
+ document.getElementById("score").textContent=score;
+
+ renderBoard();
+ renderPieces();
+
+ if(availablePieces.every(p=
